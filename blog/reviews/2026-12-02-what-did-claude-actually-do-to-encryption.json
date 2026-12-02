@@ -1,0 +1,79 @@
+{
+  "status": "documented",
+  "article_type": "explainer",
+  "source_sha256": "38523bb3b230fff1c37f80ed7df7addcdee4305b6372d21c3b7475e100865341",
+  "reporting_cutoff": "2026-12-02T10:46:11.828744+00:00",
+  "checked_at": "2026-12-02T10:46:11.828744+00:00",
+  "scope": "Desk inspection of pinned repository 44431b0b294e191241f480adc840c811fda1f44e, its README and departures documentation, and December 1 Al Jazeera reporting. AI-assisted source comparison and drafting; no independent proof execution or exploit test.",
+  "sources": [
+    "https://github.com/anthropics/formal-math/tree/44431b0b294e191241f480adc840c811fda1f44e/lattices",
+    "https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/docs/departures.md",
+    "https://www.aljazeera.com/economy/2026/12/1/anthropic-unveils-algorithm-that-could-theoretically-break-post-quantum-enc"
+  ],
+  "unknowns": [
+    "No Lean or Comparator builds were independently run; published theorem correctness and paper-to-formal-statement correspondence were not independently reproduced.",
+    "The internal research model attribution is Anthropic\u2019s account; public Claude capabilities were not tested.",
+    "Future practical cryptanalytic improvements and deployment consequences are unknown."
+  ],
+  "claims": [
+    {
+      "claim": "The November 30 repository release contains four papers attributed to an internal research Claude model.",
+      "disposition": "attributed",
+      "sources": [
+        "https://github.com/anthropics/formal-math/tree/44431b0b294e191241f480adc840c811fda1f44e/lattices"
+      ],
+      "unknowns": [
+        "Vendor attribution; no independent model provenance test."
+      ]
+    },
+    {
+      "claim": "The README states the results are asymptotic and algorithms are not practical for ML-KEM and ML-DSA parameter sets.",
+      "disposition": "supported",
+      "sources": [
+        "https://github.com/anthropics/formal-math/tree/44431b0b294e191241f480adc840c811fda1f44e/lattices"
+      ],
+      "unknowns": [
+        "Documentation inspection, not an independent complexity proof or exploit test."
+      ]
+    },
+    {
+      "claim": "Formalization has stated trust dependencies, documented differences and unformalized remarks.",
+      "disposition": "supported",
+      "sources": [
+        "https://github.com/anthropics/formal-math/tree/44431b0b294e191241f480adc840c811fda1f44e/lattices",
+        "https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/docs/departures.md"
+      ],
+      "unknowns": [
+        "No Lean/Comparator execution; no claim that all printed prose is formalized."
+      ]
+    },
+    {
+      "claim": "Al Jazeera reports experts distinguishing the theoretical result from imminent compromise and warning against delaying post-quantum migration.",
+      "disposition": "attributed",
+      "sources": [
+        "https://www.aljazeera.com/economy/2026/12/1/anthropic-unveils-algorithm-that-could-theoretically-break-post-quantum-enc"
+      ],
+      "unknowns": [
+        "Reporting is a secondary account, not our interviews."
+      ]
+    },
+    {
+      "claim": "Operational flexibility and continued migration are preferable to treating this as an active incident.",
+      "disposition": "opinion",
+      "sources": [
+        "https://github.com/anthropics/formal-math/tree/44431b0b294e191241f480adc840c811fda1f44e/lattices",
+        "https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/docs/departures.md",
+        "https://www.aljazeera.com/economy/2026/12/1/anthropic-unveils-algorithm-that-could-theoretically-break-post-quantum-enc"
+      ],
+      "unknowns": [
+        "Editorial analysis, not a deployment-specific security assessment."
+      ]
+    }
+  ],
+  "corrections": [],
+  "sister_body_comparison": {
+    "status": "not-applicable",
+    "publication": "Northstar Ledger",
+    "method": "Single Protocol Sentinel article requested; no companion body created."
+  }
+}
