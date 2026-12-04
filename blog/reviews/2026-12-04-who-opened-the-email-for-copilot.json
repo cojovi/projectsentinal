@@ -1,0 +1,94 @@
+{
+  "status": "documented",
+  "article_type": "analysis",
+  "source_sha256": "a3363c1c7c1d8e094a4f03ea8bdf8e3233a0997f55bf49cbcd8979bf495ded93",
+  "reporting_cutoff": "2026-12-04T23:04:00Z",
+  "checked_at": "2026-12-04T23:04:00Z",
+  "scope": "AI-assisted desk comparison of Cato original disclosure, loaded Microsoft advisory, CVE record and secondary editorial coverage. No exploit reproduction, interviews or independent tenant testing.",
+  "sources": [
+    "https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-78501",
+    "https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/",
+    "https://www.infosecurity-magazine.com/news/releak-vulnerabilities-microsoft"
+  ],
+  "unknowns": [
+    "Cato supplied the technical demonstrations; no independent replication performed.",
+    "Only CVE-2026-78501 has a separately read Microsoft mitigation statement; other timelines are attributed to Cato.",
+    "No customer compromise is established; unknown exploitation cannot be ruled out."
+  ],
+  "claims": [
+    {
+      "claim": "December 3 disclosure describes three chains triggered by retrieval of an unopened attacker email during a legitimate request.",
+      "disposition": "attributed",
+      "sources": [
+        "https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/"
+      ],
+      "unknowns": [
+        "Researcher demonstrations; no independent reproduction."
+      ]
+    },
+    {
+      "claim": "Image route used Bing relay; document route caused delayed background fetches; code route reached an external server.",
+      "disposition": "attributed",
+      "sources": [
+        "https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/",
+        "https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/"
+      ],
+      "unknowns": [
+        "Secondary coverage shares the same underlying research; no independent exploit test."
+      ]
+    },
+    {
+      "claim": "Cato lists fixes September 17, November 11 and November 15 and knows of no affected customers.",
+      "disposition": "attributed",
+      "sources": [
+        "https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/"
+      ],
+      "unknowns": [
+        "Absence of known affected customers does not prove absence of exploitation."
+      ]
+    },
+    {
+      "claim": "Microsoft CVE-2026-78501 advisory states full mitigation and no customer action, with updated no-user-interaction metric.",
+      "disposition": "supported",
+      "sources": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-78501"
+      ],
+      "unknowns": [
+        "Only this advisory was independently read; the other two exact fix dates remain attributed to Cato."
+      ]
+    },
+    {
+      "claim": "Layered least privilege, enforced outbound controls and downstream logging are appropriate architectural questions.",
+      "disposition": "opinion",
+      "sources": [
+        "https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-78501"
+      ],
+      "unknowns": [
+        "Not proof any individual configuration would stop every chain; no tenant-specific assessment."
+      ]
+    }
+  ],
+  "corrections": [],
+  "sister_body_comparison": {
+    "status": "not-applicable",
+    "publication": "Northstar Ledger",
+    "method": "Single-site run; no companion body created."
+  },
+  "image_provenance": {
+    "provider": "Higgsfield",
+    "model": "nano_banana_pro",
+    "job_id": "32d31d52-0fec-4eab-b696-e6ed53b4d4f1",
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3DK5TFS2bYyWmeVDD4bExgBiAr4/hf_20261204_230248_32d31d52-0fec-4eab-b696-e6ed53b4d4f1.png",
+    "original_dimensions": [
+      2752,
+      1536
+    ],
+    "final_dimensions": [
+      1600,
+      900
+    ],
+    "sha256": "b3b319c5ee894e9351b284a98964c99a77b6ca1d8fb44073039c38c202922794"
+  }
+}
