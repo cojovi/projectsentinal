@@ -1,0 +1,121 @@
+{
+  "status": "documented",
+  "article_type": "analysis",
+  "source_sha256": "e2286fcd1a78206ffa89de37afab8b3984e1c110e239918c10e5c53e2c34df77",
+  "reporting_cutoff": "2026-12-07T11:24:06.438590+00:00",
+  "checked_at": "2026-12-07T11:24:06.438590+00:00",
+  "scope": "Source-text comparison of the December 5 joint statement, NSA/CISA guidance, independent disclosure reporting and attributed expert commentary; no reproduction or access to undisclosed findings.",
+  "sources": [
+    "https://www.anthropic.com/news/joint-statement-cryptography",
+    "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+    "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+    "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html?m=1",
+    "https://fortune.com/2026/12/04/ai-quantum-computing-cryptography-goldwasser-anthropic-lattice/"
+  ],
+  "unknowns": [
+    "Affected algorithms, methods, exact discovery timelines, attack costs and computing requirements remain undisclosed in the inspected joint statement.",
+    "No independent verification of the private mathematical discoveries, operational attack or lab migrations.",
+    "Independent coverage shares the announcement as its underlying account; it does not authenticate the secret findings."
+  ],
+  "claims": [
+    {
+      "claim": "Researchers at both labs separately found mathematical weaknesses while testing unreleased models, and identify these as the findings behind the December 2 warning.",
+      "disposition": "attributed",
+      "sources": [
+        "https://www.anthropic.com/news/joint-statement-cryptography",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+      ],
+      "unknowns": "No private findings inspected; no discovery reproduction."
+    },
+    {
+      "claim": "The findings are unrelated to the recent public lattice papers.",
+      "disposition": "attributed",
+      "sources": [
+        "https://www.anthropic.com/news/joint-statement-cryptography",
+        "https://fortune.com/2026/12/04/ai-quantum-computing-cryptography-goldwasser-anthropic-lattice/"
+      ],
+      "unknowns": "This is the labs' explicit distinction, not independent comparison of secret methods."
+    },
+    {
+      "claim": "The labs say these findings do not affect NIST post-quantum standards and pose no immediate public threat.",
+      "disposition": "attributed",
+      "sources": [
+        "https://www.anthropic.com/news/joint-statement-cryptography",
+        "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"
+      ],
+      "unknowns": "Attributed risk assessment, not a universal security guarantee."
+    },
+    {
+      "claim": "The labs plan migration in the first half of 2027, critical systems earlier.",
+      "disposition": "attributed",
+      "sources": [
+        "https://www.anthropic.com/news/joint-statement-cryptography",
+        "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html?m=1"
+      ],
+      "unknowns": "Company commitment; implementation not independently audited."
+    },
+    {
+      "claim": "The statement does not identify affected algorithms, disclose methods or exact discovery timelines, or establish practical attack requirements.",
+      "disposition": "supported",
+      "sources": [
+        "https://www.anthropic.com/news/joint-statement-cryptography",
+        "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html?m=1"
+      ],
+      "unknowns": "Absence from these statements is not evidence no private demonstration exists."
+    },
+    {
+      "claim": "NSA guidance targets National Security Systems and prioritizes inventories, CNSA 2.0, firmware, hardware roots of trust, acquisition planning and agility.",
+      "disposition": "supported",
+      "sources": [
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+      ],
+      "unknowns": "Not a universal mandate to finish all private-sector migration in early 2027."
+    },
+    {
+      "claim": "A weakness in mathematical assumptions is different from an implementation bug; post-quantum defense does not identify an attacker's computing model.",
+      "disposition": "opinion",
+      "sources": [
+        "https://www.anthropic.com/news/joint-statement-cryptography",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+      ],
+      "unknowns": "General explanatory analysis; not a diagnosis of a named algorithm."
+    },
+    {
+      "claim": "Inventorying dependencies, prioritizing replacement difficulty, testing vendor plans and enabling agility are useful operator actions.",
+      "disposition": "opinion",
+      "sources": [
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+        "https://fortune.com/2026/12/04/ai-quantum-computing-cryptography-goldwasser-anthropic-lattice/"
+      ],
+      "unknowns": "Editorial synthesis, not individualized engineering advice."
+    },
+    {
+      "claim": "The Hacker News reports the announcement, and Goldwasser offers expert commentary; neither source reproduces the private findings here.",
+      "disposition": "supported",
+      "sources": [
+        "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html?m=1",
+        "https://fortune.com/2026/12/04/ai-quantum-computing-cryptography-goldwasser-anthropic-lattice/"
+      ],
+      "unknowns": "Independent coverage is not independent exploit verification."
+    },
+    {
+      "claim": "The labs restrict access, tighten model security and increase safeguards against cryptographic attack assistance.",
+      "disposition": "attributed",
+      "sources": [
+        "https://www.anthropic.com/news/joint-statement-cryptography"
+      ],
+      "unknowns": "Safeguard efficacy and completeness unverified."
+    }
+  ],
+  "corrections": [],
+  "sister_body_comparison": {
+    "status": "not-applicable",
+    "publication": "Northstar Ledger",
+    "method": "Single-site scoped follow-up; no companion commissioned."
+  },
+  "prior_coverage_comparison": {
+    "key": "2026-12-02-what-did-claude-actually-do-to-encryption",
+    "method": "Read full earlier body; compare five-word shingles and editorial contribution.",
+    "distinction": "Earlier article examines public lattice papers and formal proof limits; this article separates private findings and named discoverers from those papers and explains migration response."
+  }
+}
