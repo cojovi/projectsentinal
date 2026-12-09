@@ -1,0 +1,99 @@
+{
+  "status": "documented",
+  "article_type": "analysis",
+  "source_sha256": "c4db658627b8cf8b9029bf051a79c8fe8b5318efe79547a77fa2d7218d3f4657",
+  "reporting_cutoff": "2026-12-09T23:47:00Z",
+  "checked_at": "2026-12-09T23:46:38.994746+00:00",
+  "scope": "Compared public primary incident account, September and December project advisories, and TOTP specification. No exploitation, victim-system access or independent incident replication.",
+  "sources": [
+    "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+    "https://apereo.github.io/2026/09/08/vuln/",
+    "https://apereo.github.io/2026/12/04/vuln/",
+    "https://www.rfc-editor.org/rfc/rfc6238"
+  ],
+  "unknowns": [
+    "Exact attacker model and initial entry across all victims remain unconfirmed.",
+    "Incident facts rely on CrowdStrike; secondary coverage is not independent forensic corroboration.",
+    "December vulnerability details are withheld; no causal link to October established."
+  ],
+  "claims": [
+    {
+      "claim": "CrowdStrike reports three CAS intrusions October 4\u20139 and around 9,000 TOTP seeds plus signing material stolen at the second victim.",
+      "disposition": "attributed",
+      "sources": [
+        "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/"
+      ],
+      "unknowns": "Victim systems and telemetry not independently inspected."
+    },
+    {
+      "claim": "TOTP derives changing values from a shared secret and time interval; stolen seed can enable future code generation.",
+      "disposition": "supported",
+      "sources": [
+        "https://www.rfc-editor.org/rfc/rfc6238"
+      ],
+      "unknowns": "Other credentials and deployment policies can still constrain login; not all MFA is TOTP."
+    },
+    {
+      "claim": "Initial exploit was not directly observed; CrowdStrike infers the September CAS theme flaw from process ancestry and renewed exploitation.",
+      "disposition": "attributed",
+      "sources": [
+        "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/"
+      ],
+      "unknowns": "Not conclusive initial-vector proof across all three incidents."
+    },
+    {
+      "claim": "September advisory names maintained 7.3.x and fixed 7.3.8.3; no custom theme or optional module required.",
+      "disposition": "supported",
+      "sources": [
+        "https://apereo.github.io/2026/09/08/vuln/"
+      ],
+      "unknowns": "Not a claim about every unsupported historical branch."
+    },
+    {
+      "claim": "Separate December advisory addresses SAML2 or OAuth/OIDC provider features and names 7.3.9 and 8.0.5.",
+      "disposition": "supported",
+      "sources": [
+        "https://apereo.github.io/2026/12/04/vuln/"
+      ],
+      "unknowns": "Details withheld during grace window; not linked by evidence to October entry."
+    },
+    {
+      "claim": "CrowdStrike assesses human-guided LLM use from command patterns; exact model and independent learning unconfirmed.",
+      "disposition": "attributed",
+      "sources": [
+        "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/"
+      ],
+      "unknowns": "No model transcript, framework or model weights inspected."
+    },
+    {
+      "claim": "Patching does not revoke copied authentication secrets; exposed trust material requires scoped incident recovery.",
+      "disposition": "opinion",
+      "sources": [
+        "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+        "https://apereo.github.io/2026/09/08/vuln/",
+        "https://apereo.github.io/2026/12/04/vuln/",
+        "https://www.rfc-editor.org/rfc/rfc6238"
+      ],
+      "unknowns": "Defensive synthesis, not tested remediation or authority to rotate production secrets."
+    },
+    {
+      "claim": "Unexpected Java child-process monitoring, egress restriction and reducing unnecessary tools are CrowdStrike recommendations.",
+      "disposition": "attributed",
+      "sources": [
+        "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/"
+      ],
+      "unknowns": "Recommendations are not guarantees or independent efficacy tests."
+    }
+  ],
+  "sister_body_comparison": {
+    "status": "not-applicable",
+    "method": "Protocol Sentinel only; no Northstar companion commissioned."
+  },
+  "prior_coverage_comparison": {
+    "keys": [
+      "2026-11-17-what-did-the-ai-attacker-actually-prove",
+      "2026-11-24-who-controls-the-security-control-plane"
+    ],
+    "distinction": "New CAS forensic disclosure and explicit seed/signing trust recovery mechanism, with newer branch advisory; not generic agent exploitation or vendor consolidation."
+  }
+}
