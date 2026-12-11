@@ -23,6 +23,19 @@ function assetDimensions(value) {
  if(file&&fs.existsSync(file)){const b=fs.readFileSync(file);if(b.length>24&&b.toString('ascii',1,4)==='PNG')return {width:b.readUInt32BE(16),height:b.readUInt32BE(20)};}
  return {};
 }
+// Search/social summary: an explicit description wins; otherwise the post excerpt, then the
+// opening prose of the rendered body. Never the bare title, which search engines discard as a snippet.
+function clamp(text,max=160){const t=String(text??'').replace(/\s+/g,' ').trim();if(t.length<=max)return t;const cut=t.slice(0,max-1);const space=cut.lastIndexOf(' ');return (space>max*0.6?cut.slice(0,space):cut).replace(/[\s,;:.\u2014-]+$/,'')+'\u2026';}
+function summarize(html,max=160) {
+ const $=cheerio.load(String(html||''),{},false);$('script,style,figure,figcaption,pre,code,table,.sentinel-contract > :not(.article-body)').remove();
+ let text='';for(const el of $('p').toArray()){const t=$(el).text().replace(/\s+/g,' ').trim();if(t.length<40||/^https?:\/\//.test(t))continue;text+=(text?' ':'')+t;if(text.length>=max)break;}
+ return text?clamp(text,max):'';
+}
+function describe(data,html) {
+ if(data.description)return String(data.description);
+ if(data.excerpt)return clamp(cheerio.load(String(data.excerpt),{},false).text().replace(/[*_`#>]/g,''));
+ return summarize(html)||String(data.title||'');
+}
 function readSource(file) {
  const raw = fs.readFileSync(file,'utf8'); const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\s*\n/);
  if (!m) throw Error('Missing front matter: '+file);
@@ -126,7 +139,10 @@ function normalize(s, html, map, review={}) {
   else $('.sentinel-contract > .sentinel-hero > figcaption, .sentinel-contract > .image-credit').remove();
   content=$.html();
  }
- const canonical=base+'/post/'+s.key;const schema={'@context':'https://schema.org','@type':type==='news'?'NewsArticle':'BlogPosting',headline:s.data.title,url:canonical,mainEntityOfPage:canonical,datePublished:published,dateModified:updated,...(state.withdrawn?{creativeWorkStatus:'Withdrawn'}:{}),author:{'@type':a.type,name:a.name,url:base+a.url},publisher:{'@type':'Organization',name:'Protocol Sentinel',url:base,logo:{'@type':'ImageObject',url:base+'/brand/logo.png'}},articleSection:pillar(s.data.categories,s.data.title),description:s.data.description||s.data.title,...(safeCover?{image:new URL(safeCover,base).href}:{})};
- return {...state,...(s.data.editorial_notices===false?{editorial_notices:showEditorialNotices}:{}),content,schema,title:s.data.title,description:s.data.description||s.data.title,published,updated,identity:a,evidence:e,credit,type};
+ // A dedicated share card is the social image only when there is no hero cover.
+ const ogImage=state.withdrawn?null:localAsset(s.data.og_image);const socialImage=safeCover||(ogImage&&(ogImage.startsWith('/')&&!ogImage.startsWith('//')||safeUrl(ogImage))?ogImage:null);
+ const description=describe(s.data,html);
+ const canonical=base+'/post/'+s.key;const schema={'@context':'https://schema.org','@type':type==='news'?'NewsArticle':'BlogPosting',headline:s.data.title,url:canonical,mainEntityOfPage:canonical,datePublished:published,dateModified:updated,...(state.withdrawn?{creativeWorkStatus:'Withdrawn'}:{}),author:{'@type':a.type,name:a.name,url:base+a.url},publisher:{'@type':'Organization',name:'Protocol Sentinel',url:base,logo:{'@type':'ImageObject',url:base+'/brand/logo.png'}},articleSection:pillar(s.data.categories,s.data.title),description,...(socialImage?{image:new URL(socialImage,base).href}:{})};
+ return {...state,...(s.data.editorial_notices===false?{editorial_notices:showEditorialNotices}:{}),content,schema,title:s.data.title,description,published,updated,identity:a,evidence:e,credit,type};
 }
-module.exports={isPublished,robots,publication,localAsset,assetDimensions,base,registry,pillars,esc,safeUrl,readSource,date,identity,author,pillar,urlMap,rewriteLinks,evidence,normalize};
+module.exports={clamp,summarize,describe,isPublished,robots,publication,localAsset,assetDimensions,base,registry,pillars,esc,safeUrl,readSource,date,identity,author,pillar,urlMap,rewriteLinks,evidence,normalize};
