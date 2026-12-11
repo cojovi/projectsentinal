@@ -116,11 +116,9 @@ Review the generated Markdown, image, sources, claims, and publication metadata 
 This is an evolving personal publishing system. Next improvements are consolidating the overlapping generator scripts, making model selection configurable, tightening structured-response validation, and adding reproducible provider fixtures. No audience, revenue, or generation-quality benchmark is claimed here.
 
 <details>
-<summary><strong>About this repository's other code</strong></summary>
+<summary><strong>Licensing</strong></summary>
 
-The repository also contains a Hexo framework development copy (`lib/`, root `package.json`, and framework tests) and a separate TrueGrit construction application (`src/`, `supabase/`). They are not steps in the Protocol Sentinel publishing pipeline. The [workspace guide](docs/SHOWCASE-GUIDE.md) explains the boundaries.
-
-The existing [MIT license](LICENSE) credits the Hexo authors. Aurora retains its own upstream license and attribution. This README does not reassign authorship or relicense those projects.
+The site is built on Hexo and the Aurora theme, both installed from npm in `blog/`. The existing [MIT license](LICENSE) credits the Hexo authors. Aurora retains its own upstream license and attribution. This README does not reassign authorship or relicense those projects.
 
 </details>
 
