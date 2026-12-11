@@ -11,8 +11,8 @@ tags:
 - Disinformation
 feature: true
 cover: https://github.com/cojovi/projectsentinal/blob/main/protocolsentinel_logos/gameboy-espionage.png?raw=true
-image: https://github.com/cojovi/projectsentinal_logos/gameboy-espionage.png?raw=true
-og_image: https://github.com/cojovi/projectsentinal_logos/gameboy-espionage.png?raw=true
+image: https://github.com/cojovi/projectsentinal/blob/main/protocolsentinel_logos/gameboy-espionage.png?raw=true
+og_image: https://github.com/cojovi/projectsentinal/blob/main/protocolsentinel_logos/gameboy-espionage.png?raw=true
 ---
 
 <!-- alt: A teal Game Boy silhouette overlaid with red Soviet-era schematics and Cold War dossiers stamped "CLASSIFIED" -->
