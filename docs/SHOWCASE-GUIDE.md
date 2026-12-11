@@ -8,12 +8,9 @@
 | `create_article.py` | Recommended local generation entry point; writes files without automatic Git publication |
 | `create_article_git.py`, `protocol_sentinal_blog_creator.py` | Other generator variants with Git staging/commit/push behavior; review before running |
 | `blog/source/scripts/generate_post.py` | Issue-style helper using environment input; OpenAI or configured local LLM, optional Tavily |
-| `lib/`, root `package.json`, `test/scripts/` | Inherited Hexo framework development copy and upstream framework tests |
-| `src/`, `supabase/` | Separate TrueGrit construction application; not part of the blog build |
-| `public/` | Committed generated snapshot; distinct from current build output at `blog/public/` |
-| `test/` | Mixed historical directory containing framework tests and generated media |
+| `test/` | Post hero images. Live posts hotlink them via GitHub and `blog/authority/build.cjs` copies them into `/media/`, so do not move or rename them |
 
-There is no single command that builds all these projects coherently. The README deliberately leads with the publishing workflow. A future cleanup can split the inherited framework and TrueGrit into independent workspaces.
+The repository holds only the publication and its tooling. The inherited Hexo core fork, the unrelated TrueGrit app and a stale committed build snapshot were removed on 2026-12-11; they remain in Git history.
 
 ## Reproduce the checks
 
@@ -36,7 +33,6 @@ Verified November 16, 2026 against source revision `1e4b2ee6285cc70a1a16d0fbfe43
 - The main script writes under `_posts`, not an isolated editorial draft queue. Review before building/publishing.
 - Older helpers include random author-name generation. Do not treat generated names or honorifics as verified people or credentials. The main `create_article.py` prints that generated name but its final front matter does not include it.
 - The HTML filter supplies metadata. It does not verify reporting, sources, publisher identity, or a social network's rendering behavior.
-- The root framework tests are upstream Hexo coverage and are not evidence of tests authored for the Python generator.
 
 ## Presentation assets
 
