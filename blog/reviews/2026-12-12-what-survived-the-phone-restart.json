@@ -1,0 +1,120 @@
+{
+  "status": "documented",
+  "article_type": "analysis",
+  "source_sha256": "b8501c2866b267974ded94f3d7288a853e5a9ff4e8d4032d3dc63f50a6c9853b",
+  "reporting_cutoff": "2026-12-12T12:03:26.229810+00:00",
+  "checked_at": "2026-12-12T12:03:26.229810+00:00",
+  "scope": "Read Citizen Lab primary brief and Reuters reporting via credited republication, Apple guidance and Signal encryption overview. Mechanism analysis only; no independent device examination or exploit reproduction.",
+  "sources": [
+    "https://citizenlab.ca/research/thai-opposition-leader-hacked-with-paragon-spyware-during-2026-elections/",
+    "https://www.brecorder.com/news/40453141/thai-opposition-leader-targeted-by-paragon-spyware-watchdog-says",
+    "https://support.apple.com/en-us/102174",
+    "https://support.apple.com/en-us/105120",
+    "https://support.signal.org/hc/en-us/articles/360007320391-Is-it-private-Can-I-trust-it"
+  ],
+  "unknowns": [
+    "Operator/customer not identified by Citizen Lab.",
+    "Initial service, exact iOS versions, exploit details and validated implant-removal steps not disclosed.",
+    "Continuous access and purposes of later exploitations remain qualified assessments.",
+    "Reuters responses add reporting, not a second forensic examination."
+  ],
+  "claims": [
+    {
+      "claim": "Citizen Lab attributes the phone compromise to Paragon with high confidence.",
+      "disposition": "attributed",
+      "sources": [
+        "https://citizenlab.ca/research/thai-opposition-leader-hacked-with-paragon-spyware-during-2026-elections/"
+      ],
+      "unknowns": "No independent forensic replication by Protocol Sentinel; attribution is to vendor, not customer."
+    },
+    {
+      "claim": "Two initial February infections were followed by three exploitations through June using earlier OS modifications.",
+      "disposition": "attributed",
+      "sources": [
+        "https://citizenlab.ca/research/thai-opposition-leader-hacked-with-paragon-spyware-during-2026-elections/"
+      ],
+      "unknowns": "Dates approximate; report does not exclude additional exploitation."
+    },
+    {
+      "claim": "Some functions including message exfiltration were configured to survive restarts and iOS updates.",
+      "disposition": "attributed",
+      "sources": [
+        "https://citizenlab.ca/research/thai-opposition-leader-hacked-with-paragon-spyware-during-2026-elections/"
+      ],
+      "unknowns": "Not proof of continuous collection of every message or compromise of all current iPhones."
+    },
+    {
+      "claim": "Access may have continued from February until November collection and beyond.",
+      "disposition": "uncertain",
+      "sources": [
+        "https://citizenlab.ca/research/thai-opposition-leader-hacked-with-paragon-spyware-during-2026-elections/"
+      ],
+      "unknowns": "Qualified research assessment, not a continuous access log; later exploit purposes unknown."
+    },
+    {
+      "claim": "Apple changes mitigate the initial Apple-service vectors, but the brief does not establish routine-update removal of existing implants.",
+      "disposition": "attributed",
+      "sources": [
+        "https://citizenlab.ca/research/thai-opposition-leader-hacked-with-paragon-spyware-during-2026-elections/"
+      ],
+      "unknowns": "Service and exact vulnerable/fixed versions undisclosed; no case-specific remediation recipe."
+    },
+    {
+      "claim": "No Paragon customer is attributed; Thai government previously denied involvement.",
+      "disposition": "attributed",
+      "sources": [
+        "https://citizenlab.ca/research/thai-opposition-leader-hacked-with-paragon-spyware-during-2026-elections/",
+        "https://www.brecorder.com/news/40453141/thai-opposition-leader-targeted-by-paragon-spyware-watchdog-says"
+      ],
+      "unknowns": "Political timing and Thai phone number do not establish commissioning agency."
+    },
+    {
+      "claim": "Endpoint message access is not evidence of a cryptographic break in Signal.",
+      "disposition": "supported",
+      "sources": [
+        "https://citizenlab.ca/research/thai-opposition-leader-hacked-with-paragon-spyware-during-2026-elections/",
+        "https://support.signal.org/hc/en-us/articles/360007320391-Is-it-private-Can-I-trust-it"
+      ],
+      "unknowns": "Mechanism-level distinction; not an audit of every chat-app implementation."
+    },
+    {
+      "claim": "Apple recommends current software and expert help for threat-notified users; Lockdown Mode reduces attack surface.",
+      "disposition": "supported",
+      "sources": [
+        "https://support.apple.com/en-us/102174",
+        "https://support.apple.com/en-us/105120"
+      ],
+      "unknowns": "Vendor advice is not a tested removal guarantee for this case."
+    },
+    {
+      "claim": "Recovery must be assessed separately from entry-point mitigation.",
+      "disposition": "opinion",
+      "sources": [
+        "https://citizenlab.ca/research/thai-opposition-leader-hacked-with-paragon-spyware-during-2026-elections/"
+      ],
+      "unknowns": "Editorial conclusion, not a prescription that all routine updates fail."
+    }
+  ],
+  "corrections": [],
+  "sister_body_comparison": {
+    "status": "not_applicable",
+    "publication": "Northstar Ledger",
+    "method": "Protocol Sentinel-only cycle; no companion article created."
+  },
+  "cover_provenance": {
+    "provider": "Higgsfield",
+    "model": "nano_banana_pro",
+    "job_id": "186f92d2-8296-43fe-adf6-3cd3f1abc4be",
+    "output_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3DK5TFS2bYyWmeVDD4bExgBiAr4/hf_20261212_120133_186f92d2-8296-43fe-adf6-3cd3f1abc4be.png",
+    "original_dimensions": [
+      2752,
+      1536
+    ],
+    "final_dimensions": [
+      1600,
+      900
+    ],
+    "method": "Proportional center crop and resample",
+    "visual_check": "Inspected final cover; no text/logos; conceptual phone/lock/interior robot; not documentary."
+  }
+}
