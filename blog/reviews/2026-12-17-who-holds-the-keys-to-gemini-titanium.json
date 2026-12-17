@@ -1,0 +1,123 @@
+{
+  "status": "documented",
+  "article_type": "analysis",
+  "source_sha256": "baba792c213f877236593cb3c30bda67c55ce6e93bec7a4d5598cc94d589aa97",
+  "reporting_cutoff": "2026-12-17T12:23:00Z",
+  "checked_at": "2026-12-17T12:23:42.157843+00:00",
+  "scope": "AI-assisted source comparison of launch, program rules, methodology, co-developer account and editorial reporting. No hands-on model testing, private vulnerability validation or human-review claim.",
+  "sources": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+    "https://deepmind.google/fairwind-program/",
+    "https://deepmind.google/models/evals-methodology/gemini-titanium",
+    "https://www.wiz.io/blog/gemini-titanium-offensive-security-wiz",
+    "https://www.zdnet.com/innovation/google-gemini-titanium-model-cybersecurity/"
+  ],
+  "unknowns": [
+    "No hands-on access or independent benchmark reproduction.",
+    "Private zero-day disclosures are not independently validated here.",
+    "42 labs, three attempts and stated 129 rollouts are inconsistent in the published methodology.",
+    "Partner runtime controls, effective per-finding costs and integration data retention were not audited."
+  ],
+  "claims": [
+    {
+      "claim": "Selected vetted Beacon partners have API access now; CodeMender support is coming in weeks.",
+      "disposition": "attributed",
+      "sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+        "https://www.wiz.io/blog/gemini-titanium-offensive-security-wiz"
+      ],
+      "unknowns": "Rollout and eligibility may change; access was not tested."
+    },
+    {
+      "claim": "API token prices are $6 input and $30 output per million.",
+      "disposition": "attributed",
+      "sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+      ],
+      "unknowns": "Not an end-to-end agent cost estimate."
+    },
+    {
+      "claim": "Fairwind requires phishing-resistant MFA, employee-use tracking and prohibits resale.",
+      "disposition": "supported",
+      "sources": [
+        "https://deepmind.google/fairwind-program/"
+      ],
+      "unknowns": "Published obligations, not an audit of partner implementation."
+    },
+    {
+      "claim": "Wiz helped develop Titanium and its benchmark.",
+      "disposition": "supported",
+      "sources": [
+        "https://www.wiz.io/blog/gemini-titanium-offensive-security-wiz",
+        "https://deepmind.google/models/evals-methodology/gemini-titanium"
+      ],
+      "unknowns": "Not an independent replication."
+    },
+    {
+      "claim": "The 42-lab benchmark reports average pass@1 76.19%, 46.03%, 11.90% across three runs.",
+      "disposition": "attributed",
+      "sources": [
+        "https://www.wiz.io/blog/gemini-titanium-offensive-security-wiz",
+        "https://deepmind.google/models/evals-methodology/gemini-titanium"
+      ],
+      "unknowns": "No independent execution here; methodology also states 129 rollouts, inconsistent with described lab/attempt counts."
+    },
+    {
+      "claim": "Capability tests use filters off; the 14.6 point WebExploitBench uplift is distinct.",
+      "disposition": "supported",
+      "sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+        "https://deepmind.google/models/evals-methodology/gemini-titanium"
+      ],
+      "unknowns": "Different metrics and settings cannot be combined."
+    },
+    {
+      "claim": "Google and Wiz report 100-plus zero-days in 48 hours.",
+      "disposition": "attributed",
+      "sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+        "https://www.wiz.io/blog/gemini-titanium-offensive-security-wiz"
+      ],
+      "unknowns": "Same testing program; private disclosure prevents independent validation here."
+    },
+    {
+      "claim": "0.3% ASR@15 is a specified static-attack evaluation, not universal immunity.",
+      "disposition": "supported",
+      "sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+        "https://deepmind.google/models/evals-methodology/gemini-titanium"
+      ],
+      "unknowns": "No deployment-wide guarantee; no independent reproduction here."
+    },
+    {
+      "claim": "Cyber safeguards are configurable while CBRN protections remain.",
+      "disposition": "attributed",
+      "sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+      ],
+      "unknowns": "Public policy description, not control testing."
+    },
+    {
+      "claim": "Zero retention applies to direct managed-model access on Gemini for business.",
+      "disposition": "supported",
+      "sources": [
+        "https://deepmind.google/fairwind-program/"
+      ],
+      "unknowns": "Does not establish logging or storage behavior of all integrations."
+    },
+    {
+      "claim": "Operators should enforce scope externally and gate disruptive actions.",
+      "disposition": "opinion",
+      "sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+        "https://deepmind.google/fairwind-program/"
+      ],
+      "unknowns": "Editorial recommendations, not claims every product implements them."
+    }
+  ],
+  "corrections": [],
+  "sister_body_comparison": {
+    "status": "not-applicable",
+    "reason": "Protocol Sentinel-only commission; no sister article produced."
+  }
+}
