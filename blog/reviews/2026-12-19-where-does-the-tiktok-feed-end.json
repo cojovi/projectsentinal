@@ -1,0 +1,109 @@
+{
+  "status": "documented",
+  "article_type": "analysis",
+  "source_sha256": "3891d9b16066c8e0dfeaa5d1298448e0b93fe1a940e8ba5867f3b520d303a02b",
+  "reporting_cutoff": "2026-12-20T00:35:00Z",
+  "checked_at": "2026-12-20T00:36:56.744709+00:00",
+  "scope": "AI-assisted document comparison of Commission public announcement, TikTok response, DSA Articles 34/35, and BBC reporting. No human-review claim, clinical assessment or independent replication.",
+  "sources": [
+    "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2854/IP_26_2854_EN.pdf",
+    "https://www.bbc.com/news/articles/cqe8770kw60go",
+    "https://newsroom.tiktok.com/tiktoks-response-to-the-european-commissions-decision-about-our-dsa-obligations?lang=en-150",
+    "https://eur-lex.europa.eu/eli/reg/2022/2065/oj/eng"
+  ],
+  "unknowns": [
+    "Full non-compliance decision and evidence not inspected; Commission says publication follows confidentiality review.",
+    "Final product design, appeal outcome and effectiveness are unknown.",
+    "No worldwide rollout or immediate interface change is established."
+  ],
+  "claims": [
+    {
+      "claim": "The Commission announced a \u20ac1.91 billion fine on December 17 and found TikTok failed to assess and mitigate addictive-design risks.",
+      "disposition": "supported",
+      "sources": [
+        "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2854/IP_26_2854_EN.pdf"
+      ],
+      "unknowns": [
+        "This is the Commission finding; TikTok contests it."
+      ]
+    },
+    {
+      "claim": "TikTok says it disagrees and intends to appeal, and lists existing safeguards.",
+      "disposition": "attributed",
+      "sources": [
+        "https://newsroom.tiktok.com/tiktoks-response-to-the-european-commissions-decision-about-our-dsa-obligations?lang=en-150"
+      ],
+      "unknowns": [
+        "Company claims are not independent effectiveness measurements."
+      ]
+    },
+    {
+      "claim": "Articles 34 and 35 cover systemic-risk assessment and effective mitigation, including interface changes.",
+      "disposition": "supported",
+      "sources": [
+        "https://eur-lex.europa.eu/eli/reg/2022/2065/oj/eng"
+      ],
+      "unknowns": [
+        "This article does not adjudicate the application or likely appeal outcome."
+      ]
+    },
+    {
+      "claim": "The Commission calls for disabling key addictive features including infinite scroll, effective breaks and night-time protection for minors, with an action plan due end May 2027.",
+      "disposition": "supported",
+      "sources": [
+        "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2854/IP_26_2854_EN.pdf"
+      ],
+      "unknowns": [
+        "The deadline is for a plan, not proof of completed rollout."
+      ]
+    },
+    {
+      "claim": "The full decision and underlying evidence await confidentiality assessment before publication.",
+      "disposition": "supported",
+      "sources": [
+        "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2854/IP_26_2854_EN.pdf"
+      ],
+      "unknowns": [
+        "Public announcement is not a complete independently inspectable case file."
+      ]
+    },
+    {
+      "claim": "Finite playlists can create stopping choices that endless feeds remove.",
+      "disposition": "opinion",
+      "sources": [
+        "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2854/IP_26_2854_EN.pdf"
+      ],
+      "unknowns": [
+        "Mechanism illustration, not a user experiment or universal causal finding."
+      ]
+    },
+    {
+      "claim": "A timer existing is different from demonstrating an effective safeguard.",
+      "disposition": "opinion",
+      "sources": [
+        "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2854/IP_26_2854_EN.pdf",
+        "https://newsroom.tiktok.com/tiktoks-response-to-the-european-commissions-decision-about-our-dsa-obligations?lang=en-150"
+      ],
+      "unknowns": [
+        "Effectiveness requires evidence beyond feature inventories."
+      ]
+    },
+    {
+      "claim": "The decision is not a worldwide ban on infinite scroll or proof of individual harm from usage duration.",
+      "disposition": "supported",
+      "sources": [
+        "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2854/IP_26_2854_EN.pdf",
+        "https://newsroom.tiktok.com/tiktoks-response-to-the-european-commissions-decision-about-our-dsa-obligations?lang=en-150",
+        "https://eur-lex.europa.eu/eli/reg/2022/2065/oj/eng"
+      ],
+      "unknowns": [
+        "Narrow scope conclusion; neither appeal outcome nor final implementation is known."
+      ]
+    }
+  ],
+  "corrections": [],
+  "sister_body_comparison": {
+    "status": "not_applicable",
+    "reason": "Protocol Sentinel-only cycle; no Northstar companion created."
+  }
+}
