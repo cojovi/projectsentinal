@@ -69,7 +69,11 @@ const sorted=records.toSorted((a,b)=>b.published.localeCompare(a.published));
 const active=sorted.filter(a=>!a.withdrawn);
 const list=items=>`<ul>${items.map(a=>`<li><time datetime="${a.published}">${a.published.slice(0,10)}</time> <a href="${a.path}">${a.withdrawn?'Withdrawn: ':''}${c.esc(a.title)}</a></li>`).join('')}</ul>`;
 const home={robots:c.robots.indexable,path:'/',title:'Protocol Sentinel',description:'Signal over noise: AI, platforms, privacy, devices and evidence-aware analysis.'};
-let $=cheerio.load(meta(shell,home));$('body').prepend(`<main id="sentinel-discovery" class="sentinel-reader">${nav}<h1>Protocol Sentinel</h1><p>Signal over noise. <a href="/topics">Explore the five pillars</a>. Historical articles carry source-review limits.</p><h2>Latest articles</h2>${list(active)}${footer}</main>`);write('index.html',$.html());
+let $=cheerio.load(meta(shell,home));
+// The discovery list is for crawlers and no-JS readers. With JS on it stays hidden while Aurora boots, so visitors never see it flash;
+// it is revealed only if Aurora has not replaced it after a few seconds (failed or very slow app load).
+$('head').append(`<script id="sentinel-discovery-gate">document.documentElement.classList.add('sentinel-js');setTimeout(function(){document.documentElement.classList.add('sentinel-fallback')},6000)</script>`);
+$('body').prepend(`<main id="sentinel-discovery" class="sentinel-reader">${nav}<h1>Protocol Sentinel</h1><p>Signal over noise. <a href="/topics">Explore the five pillars</a>. Historical articles carry source-review limits.</p><h2>Latest articles</h2>${list(active)}${footer}</main>`);write('index.html',$.html());
 const archive={robots:c.robots.indexable,path:'/archives',title:'Archive',description:'Every published Protocol Sentinel article.'};write('archives/index.html',articleDoc(archive,`<h2>All articles</h2>${list(sorted)}`));redirects.push('/archives /archives/index.html 200!');
 for(const p of c.pillars) {const slug=p.toLowerCase().replace(/ & /g,'-').replace(/\s+/g,'-');const route='/topics/'+slug;const item={robots:c.robots.indexable,path:route,title:p,description:'Articles and evidence limits from the '+p+' pillar.'};write(route.slice(1)+'/index.html',pageDoc(item,`<p>Existing articles, with their original claims and current evidence limits preserved.</p>${list(active.filter(a=>a.schema.articleSection===p))}`));pages.push(item);redirects.push(`${route} ${route}/index.html 200!`);}
 // Legacy category API slugs stay useful, but canonical discovery is the five pillars.
