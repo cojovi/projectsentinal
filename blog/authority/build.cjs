@@ -27,8 +27,18 @@ function meta(document,item) {
  const measured=readSocialImageMetadata(socialImage,{publicDir:out});
  if(measured) for(const field of ['width','height','type']) $('head').append(`<meta property="og:image:${field}" content="${c.esc(measured[field])}">`);
  if(socialImage.startsWith('https:')) $('head').append(`<meta property="og:image:secure_url" content="${c.esc(socialImage)}">`);
- if(item.schema) $('head').append(`<script id="sentinel-schema" type="application/ld+json">${JSON.stringify(item.schema).replace(/</g,'\\u003c')}</script>`);
+ const isArticle=item.schema?.['@type']==='BlogPosting'||item.schema?.['@type']==='NewsArticle';
+ $('head').append(`<meta property="og:locale" content="en_US"><meta name="twitter:title" content="${c.esc(item.title)}"><meta name="twitter:description" content="${c.esc(item.description)}"><meta name="twitter:image" content="${c.esc(socialImage)}">`);
+ if(isArticle) $('head').append(`<meta property="article:published_time" content="${c.esc(item.schema.datePublished)}"><meta property="article:modified_time" content="${c.esc(item.schema.dateModified)}"><meta property="article:section" content="${c.esc(item.schema.articleSection)}">`);
+ const schema=item.schema||(item.robots===c.robots.noindex?null:siteSchema(item));
+ if(schema) $('head').append(`<script id="sentinel-schema" type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>`);
  $('noscript').remove();return $.html();
+}
+// Listing pages describe themselves; the homepage also declares the site and its publisher.
+function siteSchema(item) {
+ const org={'@type':'Organization','@id':c.base+'/#organization',name:'Protocol Sentinel',url:c.base+'/',logo:{'@type':'ImageObject',url:c.base+'/brand/logo.png'}};
+ if(item.path==='/') return {'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':c.base+'/#website',name:'Protocol Sentinel',url:c.base+'/',description:item.description,inLanguage:'en',publisher:{'@id':org['@id']}},org]};
+ return {'@context':'https://schema.org','@type':'CollectionPage',name:item.title,url:c.base+item.path,description:item.description,isPartOf:{'@type':'WebSite',name:'Protocol Sentinel',url:c.base+'/'}};
 }
 function articleDoc(item,content) {
  const $=cheerio.load(meta(shell,item));$('body').prepend(`<main id="sentinel-prerender" class="sentinel-reader">${nav}<article><header><h1>${c.esc(item.title)}</h1>${item.identity?`<p>By <a href="${item.identity.url}">${c.esc(item.identity.name)}</a></p>`:""}</header>${content}</article>${footer}</main>`);return $.html();
@@ -58,7 +68,7 @@ const pages=[];
 for(const f of walk(path.join(root,'source')).filter(f=>f.endsWith('.md')&&!f.includes('/_posts/')&&!f.includes('/_drafts/')&&!path.basename(f).startsWith('.'))) {
  const s=c.readSource(f);const relative=path.relative(path.join(root,'source'),f).replace(/\.md$/,'');const route='/'+relative.replace(/\/index$/,'');
  const apiPath='api/pages/'+relative+'.json';if(!fs.existsSync(path.join(out,apiPath)))throw Error('Missing page API '+apiPath);
- const api=JSON.parse(read(apiPath));const item={robots:c.robots.indexable,path:route,title:s.data.title,description:s.data.description||s.data.title,schema:{'@context':'https://schema.org','@type':s.data.identity_type||'WebPage',name:s.data.title,url:c.base+route,...(s.data.identity_type==='Person'?{sameAs:'https://cojovi.com'}:{})}};
+ const api=JSON.parse(read(apiPath));const item={robots:c.robots.indexable,path:route,title:s.data.title,description:c.describe(s.data,api.content),schema:{'@context':'https://schema.org','@type':s.data.identity_type||'WebPage',name:s.data.title,url:c.base+route,...(s.data.identity_type==='Person'?{sameAs:'https://cojovi.com'}:{})}};
  const content=c.rewriteLinks(api.content,map);write(route.slice(1)+'/index.html',pageDoc(item,content));pages.push(item);
  redirects.push(`${route} ${route}/index.html 200!`);redirects.push(`/page/${relative} ${route} 301!`);redirects.push(`/page/${relative.replace(/\/index$/,'')} ${route} 301!`);
  // Remove Aurora's noncanonical custom page output; old routes redirect to the supported route.
@@ -96,6 +106,14 @@ write('_redirects','# Generated exact article aliases. Netlify forwards query st
 write('_headers','/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/authority-map.json\n  Cache-Control: public, max-age=0, must-revalidate\n/api/*\n  Cache-Control: public, max-age=0, must-revalidate\n/post/*\n  Cache-Control: public, max-age=0, must-revalidate\n'+records.filter(a=>a.withdrawn).flatMap(a=>[a.path,a.path+'/',a.path+'/index.html',...a.aliases,a.api]).map(p=>p+'\n  X-Robots-Tag: noindex, follow\n').join(''));
 // Remove all stale standalone Hexo post *.html outputs; only exact canonical directory documents remain.
 for(const f of walk(path.join(out,'post')))if(f.endsWith('.html')&&!f.endsWith('/index.html'))fs.rmSync(f);
+// Aurora-only routes (pagination, tag index, search) ship as bare app shells with no head metadata.
+// They have no server-rendered content, so they get a title and self-canonical but stay out of the index.
+for(const f of walk(out).filter(f=>f.endsWith('.html'))){
+ const html=fs.readFileSync(f,'utf8');if(/rel="canonical"/.test(html)||path.basename(f)==='404.html')continue;
+ const route='/'+path.relative(out,path.dirname(f)).split(path.sep).join('/');const page=route.match(/^\/page\/(\d+)$/);
+ const title=page?`Latest articles, page ${page[1]}`:route==='/tags'?'Tags':route==='/tags/search'?'Search':route.slice(1);
+ write(path.relative(out,f),meta(shell,{robots:c.robots.noindex,path:route,title,description:`${title} on Protocol Sentinel.`}));
+}
 const audit=assets.assertAssets(root);
 console.log(`Final asset audit: ${audit.htmlFilesScanned} HTML files, ${audit.uniqueLocalReferences} local references, ${audit.shimImports} comments shim imports; missing count ${audit.missingLocalAssets.length}.`);
 console.log(`Authority output: ${records.length} complete articles, ${pages.length} pages, ${map.articles.reduce((n,a)=>n+a.aliases.length,0)} exact article aliases. Publish blog/public.`);
