@@ -1,0 +1,112 @@
+{
+  "status": "documented",
+  "article_type": "analysis",
+  "source_sha256": "538590a2e4e6f7a2cc93d7443a0b6321b3b387e8df013b6f7e53ef3b061851a2",
+  "reporting_cutoff": "2026-12-22T12:49:00Z",
+  "checked_at": "2026-12-22T12:49:23.422618+00:00",
+  "scope": "AI-assisted comparison of directly inspected preserved screenshot, attributed removal reporting, Google original Search statement and Pew original method/results. No human-review claim, access to internal Google traffic or independent experiment.",
+  "sources": [
+    "https://www.seroundtable.com/google-far-fewer-people-click-through-to-see-the-source-42804.html",
+    "https://images.seroundtable.com/blog-highlight-xFgrLgHr.png",
+    "https://ppc.land/google-pulls-cloud-post-saying-far-fewer-people-click-through-to-sources",
+    "https://blog.google/products/search/ai-search-driving-more-queries-higher-quality-clicks/",
+    "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/"
+  ],
+  "unknowns": [
+    "Why Google removed the Cloud page is not established.",
+    "Complete original Cloud article was not recovered; claims about its wording are restricted to the inspected opening.",
+    "PPC Land and Search Engine Roundtable share the preserved Cloud account; they are not independent traffic experiments.",
+    "No December 2026 click dataset or individual publisher outcome verified."
+  ],
+  "claims": [
+    {
+      "claim": "The preserved screenshot displays the December 15 title and Google Cloud bylines and says far fewer people click through to see the source.",
+      "disposition": "supported",
+      "sources": [
+        "https://images.seroundtable.com/blog-highlight-xFgrLgHr.png"
+      ],
+      "unknowns": [
+        "Screenshot inspected directly; preserved by a reporter, not authenticated through Google server archives. Wording concerns answer engines broadly."
+      ]
+    },
+    {
+      "claim": "PPC Land reports removal late December 20; original Google Cloud address returned not-found during this run.",
+      "disposition": "attributed",
+      "sources": [
+        "https://ppc.land/google-pulls-cloud-post-saying-far-fewer-people-click-through-to-sources",
+        "https://cloud.google.com/blog/products/networking/make-your-website-ai-crawler-ready-with-cloud-cdn"
+      ],
+      "unknowns": [
+        "Removal motive unknown; no claim of cover-up. Extraction and observed current absence cannot independently establish historical removal hour."
+      ]
+    },
+    {
+      "claim": "The preserved opening offers no dataset or numerical click estimate.",
+      "disposition": "supported",
+      "sources": [
+        "https://images.seroundtable.com/blog-highlight-xFgrLgHr.png"
+      ],
+      "unknowns": [
+        "Scope limited to inspected opening, not an independently recovered complete original."
+      ]
+    },
+    {
+      "claim": "Liz Reid said total organic clicks were relatively stable and defined quality clicks by users not quickly clicking back in August 2025.",
+      "disposition": "attributed",
+      "sources": [
+        "https://blog.google/products/search/ai-search-driving-more-queries-higher-quality-clicks/"
+      ],
+      "unknowns": [
+        "Company claim, not independently replicated. Does not establish any individual publisher outcome."
+      ]
+    },
+    {
+      "claim": "Pew reports 900 US adults, 68,879 searches; traditional-result click rates 8% with AI summaries versus 15% without, and summary-link clicks in 1% of summary visits.",
+      "disposition": "supported",
+      "sources": [
+        "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/"
+      ],
+      "unknowns": [
+        "March 2025 observations and April result retrieval; nonrandomized, not present-day estimates or proof of causality."
+      ]
+    },
+    {
+      "claim": "Crawl retrieval, answer inclusion, referral and on-site business value are separate outcomes.",
+      "disposition": "opinion",
+      "sources": [
+        "https://images.seroundtable.com/blog-highlight-xFgrLgHr.png",
+        "https://blog.google/products/search/ai-search-driving-more-queries-higher-quality-clicks/",
+        "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/"
+      ],
+      "unknowns": [
+        "Analytical measurement framework, not a replicated experiment or claim that all engines behave alike."
+      ]
+    },
+    {
+      "claim": "Stable aggregate clicks can coexist with a lower outbound-click share if query volume grows.",
+      "disposition": "opinion",
+      "sources": [
+        "https://blog.google/products/search/ai-search-driving-more-queries-higher-quality-clicks/"
+      ],
+      "unknowns": [
+        "Explicitly hypothetical logical example; no invented Google counts."
+      ]
+    },
+    {
+      "claim": "Removal does not establish motive, nor is a screenshot a new quantitative traffic study.",
+      "disposition": "opinion",
+      "sources": [
+        "https://images.seroundtable.com/blog-highlight-xFgrLgHr.png",
+        "https://ppc.land/google-pulls-cloud-post-saying-far-fewer-people-click-through-to-sources"
+      ],
+      "unknowns": [
+        "No inference of deliberate deception, legal admission or internal editorial process."
+      ]
+    }
+  ],
+  "corrections": [],
+  "sister_body_comparison": {
+    "status": "not_applicable",
+    "reason": "Protocol Sentinel-only release; no companion created."
+  }
+}
