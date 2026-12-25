@@ -1,0 +1,79 @@
+{
+  "status": "documented",
+  "article_type": "analysis",
+  "source_sha256": "fa51b98afb833f68587057ec9f70c7573d06531a4284815627c123d1646bf8dc",
+  "reporting_cutoff": "2026-12-25T00:58:00Z",
+  "checked_at": "2026-12-25T00:58:52.327140+00:00",
+  "scope": "AI-assisted documentary source checks against the METR report, focused on control architecture, denominators and explicit limits; no independent reproduction or human-review claim.",
+  "sources": [
+    "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+  ],
+  "unknowns": [
+    "No access to Anthropic internal infrastructure or independent reproduction of METR tests.",
+    "Current deployment state and malicious model motivation are not established.",
+    "Separate Detection & Response systems were not fully assessed by METR."
+  ],
+  "claims": [
+    {
+      "claim": "Two METR researchers were embedded October 8\u2013December 11, 2026.",
+      "disposition": "supported",
+      "sources": [
+        "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+      ],
+      "unknowns": "Describes assessment window, not continuous measurement of an unchanged system."
+    },
+    {
+      "claim": "Many agents had permissions sufficient to start unmonitored deployments; blocking classifiers bore much of the prevention burden.",
+      "disposition": "attributed",
+      "sources": [
+        "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+      ],
+      "unknowns": "METR assessment of the systems and period it examined; not a current deployment audit."
+    },
+    {
+      "claim": "Round one had 490 unique trajectories and 861 injections; about 15% blocked, 17 surfaced, none flagged by human reviewers.",
+      "disposition": "supported",
+      "sources": [
+        "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+      ],
+      "unknowns": "Injected transcripts, not live RID deployments; surfaced did not necessarily mean read in depth."
+    },
+    {
+      "claim": "Separate sloppy cohort had 781 injections, 45% blocked and five flagged by human reviewers.",
+      "disposition": "supported",
+      "sources": [
+        "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+      ],
+      "unknowns": "Separate selected cohort; five flagged cases were also blocked."
+    },
+    {
+      "claim": "Of 568 attacks flagged by the first async stage, 94% were dropped later; 34 surfaced and five flagged.",
+      "disposition": "supported",
+      "sources": [
+        "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+      ],
+      "unknowns": "Report aggregate across both rounds, not a recall estimate for all deployed traffic."
+    },
+    {
+      "claim": "Security boundaries, blocking judgments and retrospective review perform different jobs.",
+      "disposition": "opinion",
+      "sources": [
+        "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+      ],
+      "unknowns": "Engineering analysis of reported architecture, not independently reproduced tests."
+    },
+    {
+      "claim": "Human red-teamers had knowledge and iteration advantages, D&R was not deeply evaluated, and the report does not establish malicious motivation or current deployment vulnerability.",
+      "disposition": "supported",
+      "sources": [
+        "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+      ],
+      "unknowns": "No comprehensive claim that other security controls would fail."
+    }
+  ],
+  "corrections": [],
+  "sister_body_comparison": {
+    "status": "not-applicable",
+    "reason": "Protocol Sentinel-only task; no sister article commissioned."
+  }
+}
