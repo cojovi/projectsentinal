@@ -1,0 +1,122 @@
+{
+  "status": "documented",
+  "article_type": "analysis",
+  "source_sha256": "5d19659facfb9366e3032dc50e175bbea2498b8e6947d6851f60f9fcd7a3e60b",
+  "reporting_cutoff": "2026-12-30T01:32:00.742496+00:00",
+  "checked_at": "2026-12-30T01:32:00.742496+00:00",
+  "scope": "AI-assisted documentary analysis of a commit-pinned Windows privacy report, direct company-employee statement, attributed coverage and current consumer policy. No software execution, decryption, bypass, production audit or legal determination.",
+  "sources": [
+    "https://github.com/LiteLoaderCC/LiteloaderCC/blob/c07c526dc26f552ebe30d244007f2c03a882c8c9/docs/device-check-umber-finch-conclusions.md",
+    "https://x.com/addyosmani/status/2137276318526148657",
+    "https://www.digitaltrends.com/computing/anthropic-quietly-spied-on-claude-desktop-accounts-to-hunt-resellers-and-now-its-in-damage-control-mode/",
+    "https://www.anthropic.com/legal/privacy"
+  ],
+  "unknowns": [
+    "Technical results describe one researchers’ Windows investigation, not independent replication or all operating systems.",
+    "The actual affected population, production field values, collection scope, retention, deletion and independent shutdown confirmation remain unresolved.",
+    "Consumer policy does not govern content processed on behalf of business-offering customers; no legal compliance determination was made."
+  ],
+  "claims": [
+    {
+      "claim": "On December 27 Addy Osmani said an anti-abuse experiment on some Claude Desktop accounts was turned off and did not read chats.",
+      "disposition": "attributed",
+      "sources": [
+        "https://x.com/addyosmani/status/2137276318526148657"
+      ],
+      "unknowns": "Company-employee statement; no independent shutdown or population audit."
+    },
+    {
+      "claim": "The pinned LiteLoaderCC report describes 153 explicit native queries and a 136-field offline Windows result in build 20.3155.1.",
+      "disposition": "attributed",
+      "sources": [
+        "https://github.com/LiteLoaderCC/LiteloaderCC/blob/c07c526dc26f552ebe30d244007f2c03a882c8c9/docs/device-check-umber-finch-conclusions.md"
+      ],
+      "unknowns": "Offline execution using a harness and placeholder inputs, not universal production transmission; no replication here."
+    },
+    {
+      "claim": "The reported categories include hardware identifiers, security configuration, virtual-machine indicators, networking and sessions.",
+      "disposition": "attributed",
+      "sources": [
+        "https://github.com/LiteLoaderCC/LiteloaderCC/blob/c07c526dc26f552ebe30d244007f2c03a882c8c9/docs/device-check-umber-finch-conclusions.md"
+      ],
+      "unknowns": "Not all fields fully mapped; query capability does not establish collection from every account."
+    },
+    {
+      "claim": "Digital Trends distinguishes a live server request for 26 checks from the 136-field offline result.",
+      "disposition": "attributed",
+      "sources": [
+        "https://www.digitaltrends.com/computing/anthropic-quietly-spied-on-claude-desktop-accounts-to-hunt-resellers-and-now-its-in-damage-control-mode/"
+      ],
+      "unknowns": "Reporting derives from same underlying investigation; counts measure different objects."
+    },
+    {
+      "claim": "Researchers report no chat-body or actual typed-content reads in their executed explicit queries; input events were counted.",
+      "disposition": "attributed",
+      "sources": [
+        "https://github.com/LiteLoaderCC/LiteloaderCC/blob/c07c526dc26f552ebe30d244007f2c03a882c8c9/docs/device-check-umber-finch-conclusions.md",
+        "https://x.com/addyosmani/status/2137276318526148657",
+        "https://www.digitaltrends.com/computing/anthropic-quietly-spied-on-claude-desktop-accounts-to-hunt-resellers-and-now-its-in-damage-control-mode/"
+      ],
+      "unknowns": "Untested branches and some command meanings unresolved; not a universal no-collection proof."
+    },
+    {
+      "claim": "The current consumer privacy policy discloses device and connection information, identifiers and usage information, and fraud-prevention purposes.",
+      "disposition": "supported",
+      "sources": [
+        "https://www.anthropic.com/legal/privacy"
+      ],
+      "unknowns": "This is policy language, not experiment-specific proof of legal compliance or actual field-level collection."
+    },
+    {
+      "claim": "The consumer policy excludes content processed on behalf of business-offering customers from its scope.",
+      "disposition": "supported",
+      "sources": [
+        "https://www.anthropic.com/legal/privacy"
+      ],
+      "unknowns": "Enterprise agreements were not reviewed; no claim of enterprise exemption from all telemetry."
+    },
+    {
+      "claim": "Every user uploading all 136 fields and demonstrated chat-content theft are unsupported by this record.",
+      "disposition": "uncertain",
+      "sources": [
+        "https://github.com/LiteLoaderCC/LiteloaderCC/blob/c07c526dc26f552ebe30d244007f2c03a882c8c9/docs/device-check-umber-finch-conclusions.md",
+        "https://x.com/addyosmani/status/2137276318526148657",
+        "https://www.digitaltrends.com/computing/anthropic-quietly-spied-on-claude-desktop-accounts-to-hunt-resellers-and-now-its-in-damage-control-mode/"
+      ],
+      "unknowns": "Unsupported is not disproven; actual production transmission remains unknown."
+    },
+    {
+      "claim": "Affected population, actual collection scope, retention and deletion remain unresolved in checked sources.",
+      "disposition": "uncertain",
+      "sources": [
+        "https://github.com/LiteLoaderCC/LiteloaderCC/blob/c07c526dc26f552ebe30d244007f2c03a882c8c9/docs/device-check-umber-finch-conclusions.md",
+        "https://x.com/addyosmani/status/2137276318526148657",
+        "https://www.digitaltrends.com/computing/anthropic-quietly-spied-on-claude-desktop-accounts-to-hunt-resellers-and-now-its-in-damage-control-mode/"
+      ],
+      "unknowns": "We did not contact Anthropic, inspect production servers or affected devices."
+    },
+    {
+      "claim": "Anti-abuse purpose alone does not settle necessity, proportionality or adequate disclosure.",
+      "disposition": "opinion",
+      "sources": [
+        "https://github.com/LiteLoaderCC/LiteloaderCC/blob/c07c526dc26f552ebe30d244007f2c03a882c8c9/docs/device-check-umber-finch-conclusions.md",
+        "https://www.anthropic.com/legal/privacy"
+      ],
+      "unknowns": "Editorial assessment, not a legal finding or a recommendation to bypass controls."
+    },
+    {
+      "claim": "Organizations should request a field inventory, triggers, retention and administrator controls.",
+      "disposition": "opinion",
+      "sources": [
+        "https://github.com/LiteLoaderCC/LiteloaderCC/blob/c07c526dc26f552ebe30d244007f2c03a882c8c9/docs/device-check-umber-finch-conclusions.md",
+        "https://www.anthropic.com/legal/privacy"
+      ],
+      "unknowns": "Procurement advice; no assertion such controls currently exist or suffice."
+    }
+  ],
+  "corrections": [],
+  "sister_body_comparison": {
+    "status": "not-applicable",
+    "reason": "Protocol Sentinel-only cycle; no sister article commissioned."
+  }
+}
