@@ -1,0 +1,117 @@
+{
+  "status": "documented",
+  "article_type": "analysis",
+  "source_sha256": "c99aa90f0f8f4d811c9499585cf70beaf8fb34f9d59f81179c26ec526069870c",
+  "reporting_cutoff": "2027-01-01T13:48:08.823349+00:00",
+  "checked_at": "2027-01-01T13:48:08.823349+00:00",
+  "scope": "AI-assisted documentary analysis of 1X\u2019s year-end and delivery updates, with dated specialist coverage used for chronology. No robot testing, software audit, interviews, safety certification or independent performance replication.",
+  "sources": [
+    "https://www.1x.tech/discover/1x-delivery-update",
+    "https://www.1x.tech/discover/1x-2026-update",
+    "https://thetechlantis.com/news/1x-neo-first-home-deliveries-no-remote-control"
+  ],
+  "unknowns": [
+    "Shipment count, independent task success, intervention rates and safety outcomes are not established by this source check.",
+    "The scope of remote support/access and household data retention, consent and deletion requires product terms and additional evidence; onboard compute is not a privacy guarantee.",
+    "The company\u2019s two official pages share one underlying account; secondary coverage is not independent product validation."
+  ],
+  "claims": [
+    {
+      "claim": "1X reported first deliveries to friends-and-family pre-order holders in the Bay Area, with developers from 2027 and no general household date.",
+      "disposition": "supported",
+      "sources": [
+        "https://www.1x.tech/discover/1x-delivery-update",
+        "https://www.1x.tech/discover/1x-2026-update"
+      ],
+      "unknowns": "Documented rollout statements, not independent confirmation of shipment count or deliveries to every eligible customer."
+    },
+    {
+      "claim": "The December 29 announcement is a new delivery/autonomy update rather than the earlier 2025 pre-order announcement.",
+      "disposition": "attributed",
+      "sources": [
+        "https://thetechlantis.com/news/1x-neo-first-home-deliveries-no-remote-control"
+      ],
+      "unknowns": "Announcement date supported by dated coverage; exact first physical delivery day is not established."
+    },
+    {
+      "claim": "Service-center proximity precedes pre-order priority and phase eligibility in the published prioritization list.",
+      "disposition": "supported",
+      "sources": [
+        "https://www.1x.tech/discover/1x-delivery-update",
+        "https://www.1x.tech/discover/1x-2026-update"
+      ],
+      "unknowns": "Criteria may evolve; no claim about a particular buyer\u2019s position."
+    },
+    {
+      "claim": "Developer units require a pre-order and approved application; pricing and final specifications are to follow at phase change.",
+      "disposition": "supported",
+      "sources": [
+        "https://www.1x.tech/discover/1x-delivery-update",
+        "https://www.1x.tech/discover/1x-2026-update"
+      ],
+      "unknowns": "No developer purchase price or general availability date inferred."
+    },
+    {
+      "claim": "1X says Expert Mode remote teleoperation was removed from the core product.",
+      "disposition": "attributed",
+      "sources": [
+        "https://www.1x.tech/discover/1x-delivery-update",
+        "https://www.1x.tech/discover/1x-2026-update"
+      ],
+      "unknowns": "Core-product scope is retained; no proof of elimination of every remote access pathway."
+    },
+    {
+      "claim": "1X describes an onboard distilled world model on NVIDIA Thor and closed-loop task generation resampling at 4 Hz.",
+      "disposition": "attributed",
+      "sources": [
+        "https://www.1x.tech/discover/1x-2026-update"
+      ],
+      "unknowns": "Not independently measured; 4 Hz is the stated world resampling rate, not every control loop or a task-success statistic."
+    },
+    {
+      "claim": "Task success varies with complexity and environment; checked updates do not provide comparable task completion and intervention results.",
+      "disposition": "supported",
+      "sources": [
+        "https://www.1x.tech/discover/1x-delivery-update",
+        "https://www.1x.tech/discover/1x-2026-update"
+      ],
+      "unknowns": "Absence limited to checked documents; no claim that no independent evaluation exists anywhere."
+    },
+    {
+      "claim": "The year-end update describes fleet-data ingestion into annotation, training and evaluation and companion memories of conversations and people.",
+      "disposition": "attributed",
+      "sources": [
+        "https://www.1x.tech/discover/1x-2026-update"
+      ],
+      "unknowns": "Documentation is not evidence of covert collection, actual uploads from a particular home or an exhaustive data policy."
+    },
+    {
+      "claim": "Onboard computation does not establish a guarantee that all household data remains local.",
+      "disposition": "opinion",
+      "sources": [
+        "https://www.1x.tech/discover/1x-2026-update"
+      ],
+      "unknowns": "Logical scope distinction; no traffic capture, legal analysis or privacy-policy audit performed."
+    },
+    {
+      "claim": "Repeated unedited task trials and documented failure/help behavior are more useful buyer evidence than curated successes alone.",
+      "disposition": "opinion",
+      "sources": [
+        "https://www.1x.tech/discover/1x-delivery-update",
+        "https://www.1x.tech/discover/1x-2026-update"
+      ],
+      "unknowns": "Editorial evaluation recommendation, not a claim about measured NEO failure rates."
+    },
+    {
+      "claim": "The mug and moved-chair scenario is hypothetical.",
+      "disposition": "supported",
+      "sources": [],
+      "unknowns": "Illustrative proposed test; it did not occur in a product evaluation conducted by Protocol Sentinel."
+    }
+  ],
+  "corrections": [],
+  "sister_body_comparison": {
+    "status": "not-applicable",
+    "reason": "Protocol Sentinel-only run; no sister article commissioned."
+  }
+}
